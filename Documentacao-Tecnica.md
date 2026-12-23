@@ -3,7 +3,7 @@
 ## Arquitetura
 
 ```text
-outbox do core -> transporte do plugin -> SES (SendEmail, HTTPS)
+outbox do core -> transporte do plugin -> grava em plugin_aws_ses.emails -> SES (SendEmail, HTTPS)
 ```
 
 O core cuida da fila, do layout e das tentativas; o plugin registra o transporte com `ctx.core.email.registerTransport`, liberado pelo acesso `email:transport`. Um transporte ativo por vez. Contrato em [docs/plugins.md](https://github.com/plantao365/app/blob/main/docs/plugins.md).
@@ -12,13 +12,17 @@ O core cuida da fila, do layout e das tentativas; o plugin registra o transporte
 
 | Caminho | Papel |
 | --- | --- |
-| `plantao365.plugin.json` | manifesto: acesso pedido e configurações |
-| `server/index.ts` | registra o transporte e cria o cliente SES |
+| `plantao365.plugin.json` | manifesto: acesso ao core, seção de menu e permissões |
+| `server/index.ts` | registra o transporte e expõe a API em `/api/extensions/aws-ses` |
+| `server/delivery.ts` | grava, envia e marca o resultado |
+| `server/store.ts` | SQL de configuração e envios |
+| `migrations/` | tabelas `config` e `emails` |
+| `web/` | telas (visão geral, e-mails, detalhe, configuração) |
 | `server/transport.ts` | converte a mensagem do core em `SendEmail` |
 | `server/require-shim.ts` | permite carregar o AWS SDK no bundle ESM; primeiro import |
-| `vendor/` | `plugin-sdk` empacotado |
+| `vendor/` | `plugin-sdk` e `web-sdk` empacotados |
 
-O plugin não tem banco, API própria, telas, eventos nem jobs.
+O core não informa um identificador da mensagem: uma nova tentativa é reconhecida pelo conteúdo (destinatário, título e corpo) e reaproveita o registro. Depois de um reenvio manual, a mesma mensagem não sai de novo por 24 horas. O plugin não tem eventos nem jobs.
 
 ## Permissões AWS
 
@@ -33,7 +37,8 @@ Credenciais pela cadeia padrão do AWS SDK: task role (ECS), role da instância 
       "Action": ["ses:SendEmail", "ses:SendRawEmail"],
       "Resource": "*",
       "Condition": { "StringEquals": { "ses:FromAddress": "noreply@exemplo.com" } }
-    }
+    },
+    { "Effect": "Allow", "Action": "ses:GetAccount", "Resource": "*" }
   ]
 }
 ```
@@ -53,7 +58,7 @@ Release automático por semantic-release; ver [CONTRIBUTING](https://github.com/
 
 ## Testes
 
-`server/index.test.ts` simula o cliente SES: remetente, logo inline, configuration set, falta de remetente e falta de autorização.
+`server/index.test.ts` cobre a entrega (grava antes de enviar, falhas, reenvio) e a validação da configuração; `web/web.test.tsx` cobre a lista de e-mails. O SQL não tem teste automatizado.
 
 ## Solução de problemas
 
