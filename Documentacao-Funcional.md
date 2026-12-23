@@ -17,7 +17,7 @@ Com o plugin ativo, todos os e-mails do Plantão365 (convites, escala, trocas, l
 
 - Plantão365 2.13.0 ou mais novo.
 - Identidade (domínio ou endereço) verificada no SES, na região que será usada.
-- Credenciais AWS para o processo da API, com permissão de envio (política em [[Documentacao-Tecnica]]).
+- Credenciais AWS para o processo da API, com permissão de envio (passo a passo em [[Configuracao-AWS]]).
 - Conta SES em sandbox só entrega para destinatários verificados.
 
 ## 2. Instalar e habilitar

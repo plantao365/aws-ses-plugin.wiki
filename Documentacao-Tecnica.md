@@ -26,24 +26,7 @@ O core não informa um identificador da mensagem: uma nova tentativa é reconhec
 
 ## Permissões AWS
 
-Credenciais pela cadeia padrão do AWS SDK: task role (ECS), role da instância ou variáveis `AWS_*`.
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": ["ses:SendEmail", "ses:SendRawEmail"],
-      "Resource": "*",
-      "Condition": { "StringEquals": { "ses:FromAddress": "noreply@exemplo.com" } }
-    },
-    { "Effect": "Allow", "Action": "ses:GetAccount", "Resource": "*" }
-  ]
-}
-```
-
-A saída HTTPS (443) para o SES precisa estar liberada.
+A política de envio e o passo a passo para associar a role (ECS, EC2, EKS e fora da AWS) estão em [[Configuracao-AWS]]. A saída HTTPS (443) para o SES precisa estar liberada.
 
 Para testar sem a AWS, a variável `AWS_ENDPOINT_URL_SESV2` do AWS SDK aponta o plugin para um SES simulado.
 

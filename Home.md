@@ -11,6 +11,7 @@ Plugin do [Plantão365](https://github.com/plantao365/app) que entrega os e-mail
 | Página | Para quem | Conteúdo |
 | --- | --- | --- |
 | [[Documentacao-Funcional]] | quem administra a instalação | instalação, permissões e cada tela, com capturas |
+| [[Configuracao-AWS]] | quem instala | role e credenciais no ECS, EC2, EKS e fora da AWS |
 | [[Documentacao-Tecnica]] | quem instala, opera ou desenvolve | arquitetura, permissões AWS, build e solução de problemas |
 
 ## Em resumo
