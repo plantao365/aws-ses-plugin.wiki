@@ -1,49 +1,150 @@
 # Documentação funcional
 
-Com o plugin ativo, todos os e-mails do Plantão365 (convites, escala, trocas, lembretes) saem pela API do Amazon SES. Textos e destinatários não mudam. As telas ficam em **Integrações › E-mail (Amazon SES)**.
+Com o plugin ativo, todos os e-mails do Plantão365 (convites, escala, trocas, lembretes) saem pela API do Amazon SES. Textos e destinatários não mudam. As telas ficam em **Integrações › E-mail**.
 
-## Quem pode fazer o quê
-
-Instalar e habilitar usam as permissões de plugins do Plantão365. As telas têm permissões próprias:
-
-| Permissão | Libera |
-| --- | --- |
-| Configurar o Amazon SES | configuração, teste de conexão e envio de teste |
-| Ver e-mails enviados pelo SES | destinatário, título e situação |
-| Ver o conteúdo dos e-mails | corpo da mensagem, que pode ter link de acesso |
-| Reenviar e-mails com falha | novo disparo de um e-mail que falhou |
-
-Os e-mails são globais: quem tem a permissão em uma equipe vê os de todas.
+- [Antes de instalar](#1-antes-de-instalar)
+- [Instalar e habilitar](#2-instalar-e-habilitar)
+- [Permissões](#3-permissões)
+- [Configurar](#4-configurar)
+- [Enviar um teste](#5-enviar-um-teste)
+- [Visão geral](#6-visão-geral)
+- [E-mails enviados](#7-e-mails-enviados)
+- [Detalhe e reenvio](#8-detalhe-e-reenvio)
+- [Se algo falhar](#9-se-algo-falhar)
+- [Desabilitar ou remover](#10-desabilitar-ou-remover)
 
 ## 1. Antes de instalar
 
-- Identidade (domínio ou endereço) verificada no SES.
-- Permissão de envio para o processo da API (ver [[Documentacao-Tecnica]]).
+- Plantão365 2.13.0 ou mais novo.
+- Identidade (domínio ou endereço) verificada no SES, na região que será usada.
+- Credenciais AWS para o processo da API, com permissão de envio (política em [[Documentacao-Tecnica]]).
 - Conta SES em sandbox só entrega para destinatários verificados.
 
-## 2. Ativar
+## 2. Instalar e habilitar
 
 1. Baixe o `.p365` do [último release](https://github.com/plantao365/aws-ses-plugin/releases/latest).
-2. Em **Configuração › Plugins**, instale de arquivo e autorize **Entregar os e-mails do app**. O plugin passa a ver destinatários e conteúdo de todos os e-mails.
-3. Habilite o plugin.
+2. Em **Configuração › Plugins**, clique em **Instalar de arquivo**, escolha o pacote e clique em **Revisar**.
+3. Marque o acesso **Entregar os e-mails do app**. Com ele, o plugin passa a ver destinatários e conteúdo de todos os e-mails.
+4. Marque **Habilitar após instalar** e clique em **Instalar**.
 
-## 3. Configurar
+![Revisão antes de instalar](images/instalar-revisao.png)
 
-| Campo | Uso |
+O plugin aparece na lista com a situação **Habilitado**.
+
+![Plugin instalado](images/plugins-instalado.png)
+
+Em **Detalhes** ou **Editar** ficam a situação, o botão de atualizar, o acesso autorizado e a remoção. O plugin não tem campos nesta tela: a configuração é feita em **Integrações › E-mail**.
+
+![Tela do plugin em Configuração](images/plugin-configuracao.png)
+
+Quem já está com o app aberto precisa recarregar a página para ver o menu **Integrações › E-mail**.
+
+## 3. Permissões
+
+| Permissão | Libera |
 | --- | --- |
-| Remetente | identidade verificada no SES; vazio usa o `SMTP_FROM` |
-| Região do SES | ex.: `us-east-1`; vazio usa `AWS_REGION` |
-| Configuration set | opcional |
+| `aws-ses.config:manage` | aba Configuração, teste de conexão e envio de teste |
+| `aws-ses.email:view` | aba E-mails: destinatário, título e situação |
+| `aws-ses.email-content:view` | corpo da mensagem, que pode ter link de acesso |
+| `aws-ses.email:resend` | reenviar e-mails com falha |
 
-## 4. Acompanhar os envios
+A Visão geral aparece para quem tem `config:manage` ou `email:view`. Instalar e habilitar usam as permissões de plugins do próprio Plantão365.
 
-A aba **E-mails** lista o que passou pelo plugin, do mais recente para o mais antigo (até 500), com busca e filtros. Cada mensagem é gravada antes do envio. No detalhe aparecem o erro, a orientação para resolver e o botão de reenvio. E-mails anteriores à ativação não aparecem, e ainda não há expurgo automático.
+Declarar não concede acesso: depois de instalar, só o Admin tem as quatro. Atribua aos demais papéis em **Configuração › Papéis** e confira em **Configuração › Permissões** (filtro **Plugin aws-ses**).
 
-## 5. Se algo falhar
+![Permissões do plugin por papel](images/permissoes.png)
+
+Os e-mails são globais: quem tem a permissão em uma equipe vê os de todas.
+
+## 4. Configurar
+
+Abra **Integrações › E-mail**, aba **Configuração**.
+
+![Configuração do plugin](images/config.png)
+
+| Campo | Obrigatório | Uso |
+| --- | :-: | --- |
+| Região do SES | não | região onde o remetente está verificado; sem escolha, usa `AWS_REGION` |
+| Configuration set | não | métricas e eventos de entrega; até 64 letras, números, hífen ou sublinhado |
+| E-mail do remetente | para o teste | identidade verificada no SES; vazio usa o `SMTP_FROM` da instalação |
+
+Sem remetente no plugin e sem `SMTP_FROM`, os envios falham com "Remetente não configurado".
+
+Valores inválidos são apontados no formulário e **Salvar** fica desabilitado:
+
+![Validação da configuração](images/config-validacao.png)
+
+Depois de salvar, use **Testar conexão**. Ele consulta a conta com a região **salva** (precisa de `ses:GetAccount`) e informa se o envio está habilitado e se a conta está em sandbox. Não envia e-mail.
+
+![Resultado do teste de conexão](images/config-conexao.png)
+
+## 5. Enviar um teste
+
+Na aba Configuração, clique em **Enviar e-mail de teste**. Informe o destinatário e clique em **Enviar teste**. É uma mensagem real, que também fica registrada na aba E-mails.
+
+![Envio de teste](images/teste-envio.png)
+
+Se o SES recusar, o erro devolvido por ele aparece no aviso:
+
+![Falha no envio de teste](images/teste-falha.png)
+
+O teste exige o remetente salvo no plugin:
+
+![Teste sem remetente](images/teste-sem-remetente.png)
+
+## 6. Visão geral
+
+![Visão geral](images/visao-geral.png)
+
+- **Enviados em 7 dias** e **Com falha** (o segundo conta todas as falhas registradas).
+- **Situação da integração**: remetente, região e último envio com sucesso.
+- **Abrir configuração**, para quem tem `config:manage`.
+
+## 7. E-mails enviados
+
+Antes do primeiro envio:
+
+![Nenhum e-mail](images/emails-vazio.png)
+
+Depois, a aba lista o que passou pelo plugin, do mais recente para o mais antigo (até 500 registros), com data, destinatário, título, situação (**Enviando**, **Enviado** ou **Falhou**) e número de tentativas.
+
+![Lista de e-mails](images/emails-lista.png)
+
+A busca procura em destinatário e título. Há filtros por situação e por período (7 ou 30 dias).
+
+![Filtro por falhas](images/emails-filtro.png)
+
+E-mails enviados antes da ativação não aparecem, e ainda não há expurgo automático.
+
+## 8. Detalhe e reenvio
+
+**Ver** abre o registro. Em um envio com falha aparecem o erro, a orientação em **Como resolver** e o botão **Reenviar**.
+
+![E-mail com falha](images/email-detalhe-falha.png)
+
+O quadro **Conteúdo** só aparece para quem tem `email-content:view`. A mensagem é exibida em um quadro isolado, sem executar scripts.
+
+![E-mail enviado, com o conteúdo](images/email-detalhe-enviado.png)
+
+Na lista, **Reenviar falhas** dispara de uma vez as falhas carregadas, mesmo com filtro aplicado, depois da confirmação.
+
+![Confirmação do reenvio em lote](images/emails-reenviar-confirmacao.png)
+
+Depois de um reenvio manual bem-sucedido, a mesma mensagem não sai de novo por 24 horas.
+
+## 9. Se algo falhar
 
 - Falha de envio: o Plantão365 tenta de novo, como no SMTP.
 - Plugin habilitado que não carrega: os e-mails ficam pendentes e **não** saem por SMTP.
+- O aviso do app "A funcionalidade de envio de e-mails não está ativa" olha só `SMTP_HOST` e `SMTP_FROM`. Ele continua aparecendo sem essas variáveis, mesmo com o plugin enviando.
 
-## 6. Desabilitar ou remover
+| Erro no registro | O que fazer |
+| --- | --- |
+| `AccessDenied...` | ajuste a política da role (`ses:SendEmail`) e reenvie |
+| `MessageRejected` / `not verified` | verifique a identidade do remetente (e a do destinatário, em sandbox) |
+| erro de credenciais | confira a role da task ou da instância |
+| `Remetente não configurado` | preencha o remetente na aba Configuração |
+
+## 10. Desabilitar ou remover
 
 A entrega volta ao SMTP. Sem SMTP configurado, o app volta a só registrar o e-mail em log, sem enviar.

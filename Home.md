@@ -4,16 +4,29 @@
 
 Plugin do [Plantão365](https://github.com/plantao365/app) que entrega os e-mails do app pela **API do Amazon SES**, no lugar do SMTP, sem usuário e senha.
 
+![Visão geral do plugin](images/visao-geral.png)
+
 ## Documentação
 
 | Página | Para quem | Conteúdo |
 | --- | --- | --- |
-| [[Documentacao-Funcional]] | quem administra a instalação | o que muda, como ativar, configurar e desligar |
+| [[Documentacao-Funcional]] | quem administra a instalação | instalação, permissões e cada tela, com capturas |
 | [[Documentacao-Tecnica]] | quem instala, opera ou desenvolve | arquitetura, permissões AWS, build e solução de problemas |
+
+## Em resumo
+
+- Menu **Integrações › E-mail**, com as abas **Visão geral**, **E-mails** e **Configuração**.
+- Autenticação pela role da task ou da instância: não há usuário, senha ou chave para digitar.
+- Cada mensagem é gravada antes do envio e pode ser consultada; as que falharam podem ser reenviadas.
+- Acesso por quatro permissões, atribuídas aos papéis.
 
 ## Disponibilidade
 
-Em desenvolvimento: ainda **não há release**. O plugin exige o kernel de plugins `^2.10.0`, proposto no [PR 176 do app](https://github.com/plantao365/app/pull/176); o código do plugin está no [PR 1](https://github.com/plantao365/aws-ses-plugin/pull/1). O envio ainda não foi testado contra o SES real.
+A versão **1.1.0** está publicada nos [releases](https://github.com/plantao365/aws-ses-plugin/releases/latest). Exige o contrato de plugins `^2.10.0`, presente no Plantão365 **2.13.0** ou mais novo. As capturas desta wiki usam um SES simulado; o envio ainda não tem registro de teste contra o SES real.
+
+## Sobre os prints
+
+Capturados em 23/12/2026 em um ambiente local descartável, com o plugin **1.1.0** e o Plantão365 **2.15.0**, logado com a conta master. O SES é simulado e os nomes, e-mails e envios são fictícios. Os avisos de configuração próprios do ambiente local foram ocultados.
 
 ## Links
 

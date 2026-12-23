@@ -17,7 +17,7 @@ O core cuida da fila, do layout e das tentativas; o plugin registra o transporte
 | `server/delivery.ts` | grava, envia e marca o resultado |
 | `server/store.ts` | SQL de configuração e envios |
 | `migrations/` | tabelas `config` e `emails` |
-| `web/` | telas (visão geral, e-mails, detalhe, configuração) |
+| `web/` | telas (visão geral, e-mails, detalhe, configuração, envio de teste) |
 | `server/transport.ts` | converte a mensagem do core em `SendEmail` |
 | `server/require-shim.ts` | permite carregar o AWS SDK no bundle ESM; primeiro import |
 | `vendor/` | `plugin-sdk` e `web-sdk` empacotados |
@@ -44,6 +44,8 @@ Credenciais pela cadeia padrão do AWS SDK: task role (ECS), role da instância 
 ```
 
 A saída HTTPS (443) para o SES precisa estar liberada.
+
+Para testar sem a AWS, a variável `AWS_ENDPOINT_URL_SESV2` do AWS SDK aponta o plugin para um SES simulado.
 
 ## Build e versionamento
 
