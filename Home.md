@@ -23,11 +23,11 @@ Plugin do [Plantão365](https://github.com/plantao365/app) que entrega os e-mail
 
 ## Disponibilidade
 
-A versão **1.1.0** está publicada nos [releases](https://github.com/plantao365/aws-ses-plugin/releases/latest). Exige o contrato de plugins `^2.10.0`, presente no Plantão365 **2.13.0** ou mais novo. As capturas desta wiki usam um SES simulado. O envio pelo SES real foi confirmado em 23/12/2026, com a role da task no ECS.
+A versão **1.2.0** está publicada nos [releases](https://github.com/plantao365/aws-ses-plugin/releases/latest). Exige o contrato de plugins `^2.10.0`, presente no Plantão365 **2.13.0** ou mais novo. As capturas desta wiki usam um SES simulado. O envio pelo SES real foi confirmado em 23/12/2026, com a role da task no ECS.
 
 ## Sobre os prints
 
-Capturados em 23/12/2026 em um ambiente local descartável, com o plugin **1.1.0** e o Plantão365 **2.15.0**, logado com a conta master. O SES é simulado e os nomes, e-mails e envios são fictícios. Os avisos de configuração próprios do ambiente local foram ocultados.
+Capturados em 23/12/2026 em um ambiente local descartável, com o plugin **1.2.0** e o Plantão365 **2.15.0**, logado com a conta master. O SES é simulado e os nomes, e-mails e envios são fictícios. Os avisos de configuração próprios do ambiente local foram ocultados.
 
 ## Links
 

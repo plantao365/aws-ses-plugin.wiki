@@ -96,9 +96,11 @@ O teste exige o remetente salvo no plugin:
 
 ![Visão geral](images/visao-geral.png)
 
-- **Enviados em 7 dias** e **Com falha** (o segundo conta todas as falhas registradas).
-- **Situação da integração**: remetente, região e último envio com sucesso.
-- **Abrir configuração**, para quem tem `config:manage`.
+- **Enviar e-mail de teste**, no cabeçalho, para quem tem `config:manage` e já salvou o remetente.
+- Alerta com a quantidade de e-mails com falha (todas as registradas), quando houver.
+- **Situação da integração**: remetente, região, enviados em 7 dias, último envio com sucesso e **Testar conexão** (`config:manage`).
+- **Preparação da integração** (`config:manage`): remetente, região e primeiro envio, cada um **Pronto** ou **Pendente**.
+- **Últimos envios** (`email:view`): os 5 mais recentes e **Ver todos os e-mails**.
 
 ## 7. E-mails enviados
 
