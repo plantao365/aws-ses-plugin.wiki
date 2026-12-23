@@ -2,7 +2,7 @@
 
 O plugin roda **dentro do processo da API** do Plantão365 e não tem campo para chave ou senha. Ele usa a cadeia padrão de credenciais do AWS SDK. Por isso a permissão precisa estar no ambiente **da API** (no `docker-compose.yml` padrão, o serviço `api`; na imagem única, `app`; no Kubernetes, o deployment `plantao365-api`). O container `web` não precisa de nada.
 
-Os exemplos usam os nomes `plantao365-ses`, `123456789012`, `us-east-1` e `noreply@exemplo.com`: troque pelos seus. Eles seguem o funcionamento padrão da AWS, mas ainda não foram testados com este plugin em uma conta real.
+Os exemplos usam os nomes `plantao365-ses`, `123456789012`, `us-east-1` e `noreply@exemplo.com`: troque pelos seus. O envio pelo SES real com a **task role no ECS** foi confirmado em 23/12/2026; os comandos abaixo e os demais cenários seguem o funcionamento padrão da AWS e não foram testados com este plugin.
 
 | Onde a API roda | Como entregar a credencial |
 | --- | --- |
