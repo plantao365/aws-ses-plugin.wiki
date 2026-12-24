@@ -24,7 +24,7 @@ Com o plugin ativo, todos os e-mails do Plantão365 (convites, escala, trocas, l
 
 1. Baixe o `.p365` do [último release](https://github.com/plantao365/aws-ses-plugin/releases/latest).
 2. Em **Configuração › Plugins**, clique em **Instalar de arquivo**, escolha o pacote e clique em **Revisar**.
-3. Marque o acesso **Entregar os e-mails do app**. Com ele, o plugin passa a ver destinatários e conteúdo de todos os e-mails.
+3. Marque o acesso **Entregar os e-mails do app**. Com ele, o plugin passa a ver destinatários e conteúdo de todos os e-mails. Para guardar credenciais (chaves de acesso ou Roles Anywhere), marque também **Criptografar segredos** e **Decifrar segredos**.
 4. Marque **Habilitar após instalar** e clique em **Instalar**.
 
 ![Revisão antes de instalar](images/instalar-revisao.png)
@@ -62,6 +62,16 @@ Abra **Integrações › E-mail**, aba **Configuração**.
 
 ![Configuração do plugin](images/config.png)
 
+Em **Autenticação na AWS**, escolha como o Plantão365 se identifica para chamar o SES (detalhes em [[Configuracao-AWS]]):
+
+| Modo | Onde usar | Campos |
+| --- | --- | --- |
+| Role do ambiente (IAM), padrão | na AWS | nenhum |
+| Chaves de acesso AWS | qualquer ambiente | Access key ID e Secret access key |
+| IAM Roles Anywhere | fora da AWS | ARNs do trust anchor, do profile e da role, certificado e chave privada (PEM) |
+
+Os dois últimos exigem `ENCRYPTION_KEY` no servidor e os acessos de cifrar e decifrar segredos. Segredos são gravados cifrados e não voltam para a tela. Trocar de modo pede confirmação e apaga as credenciais do anterior.
+
 | Campo | Obrigatório | Uso |
 | --- | :-: | --- |
 | Região do SES | não | região onde o remetente está verificado; sem escolha, usa `AWS_REGION` |
@@ -74,7 +84,7 @@ Valores inválidos são apontados no formulário e **Salvar** fica desabilitado:
 
 ![Validação da configuração](images/config-validacao.png)
 
-Depois de salvar, use **Testar conexão**. Ele consulta a conta com a região **salva** (precisa de `ses:GetAccount`) e informa se o envio está habilitado e se a conta está em sandbox. Não envia e-mail.
+Use **Testar conexão** antes ou depois de salvar. Ele testa o que está na tela (precisa de `ses:GetAccount`) e informa se o envio está habilitado e se a conta está em sandbox. Não envia e-mail.
 
 ![Resultado do teste de conexão](images/config-conexao.png)
 
@@ -98,7 +108,8 @@ O teste exige o remetente salvo no plugin:
 
 - **Enviar e-mail de teste**, no cabeçalho, para quem tem `config:manage` e já salvou o remetente.
 - Alerta com a quantidade de e-mails com falha (todas as registradas), quando houver.
-- **Situação da integração**: remetente, região, enviados em 7 dias, último envio com sucesso e **Testar conexão** (`config:manage`).
+- **Situação da integração**: modo de autenticação, remetente, região, enviados em 7 dias, último envio com sucesso e **Testar conexão** (`config:manage`).
+- Alerta quando o certificado do Roles Anywhere vence em menos de 30 dias ou já venceu.
 - **Preparação da integração** (`config:manage`): remetente, região e primeiro envio, cada um **Pronto** ou **Pendente**.
 - **Últimos envios** (`email:view`): os 5 mais recentes e **Ver todos os e-mails**.
 
